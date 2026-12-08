@@ -56,7 +56,7 @@ window.__promo = (() => {
       '#pfade{position:fixed;inset:0;z-index:99;background:#000;opacity:0;pointer-events:none}';
     document.head.appendChild(css);
     for (const id of ['pcap', 'pend', 'pfade', 'pvig']) { const d = document.createElement('div'); d.id = id; document.body.appendChild(d); }
-    document.getElementById('pend').innerHTML = '<div class="sh"></div><div class="in"><h1>VOID BLASTER</h1><div class="two">2.0</div><div class="cs">OUT NOW</div><div class="pl">ON iPHONE</div><div class="an">ANDROID · COMING SOON</div></div>';
+    document.getElementById('pend').innerHTML = '<div class="sh"></div><div class="in"><h1>VOID BLASTER</h1><div class="two">2.0</div><div class="cs">OUT NOW</div><div class="pl">iPHONE &amp; ANDROID</div></div>';
     document.getElementById('pend').style.backgroundImage = 'url(' + P.keyArt + ')';
     const s = app.save;
     s.settings.control = 'drag'; s.settings.sfx = false; s.settings.music = false; s.settings.dmgNums = false;

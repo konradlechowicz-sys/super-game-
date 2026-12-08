@@ -138,16 +138,20 @@ Tasks, in this order:
 - iOS: **2.0.0 (build 155) is released on the App Store** (Konrad, confirmed 2026-11-14), after TestFlight and App
   Review; Game Center leaderboards w1-w10, the 6.3" screenshots, Header and Search Results assets (build 162-163) were
   set in App Store Connect. Plan changed (Konrad, 2026-11-14): iOS went first, Android follows when its closed test is
-  done (no longer the same day). Promo videos and social captions say "out now on iPhone, Android coming soon"
-  (build 164, `promo/recard.mjs`).
+  done (no longer the same day). Promo videos (all 8) and social captions say "out now on iPhone & Android" (build 168,
+  `promo/recard.mjs`; before that "Android coming soon", build 164).
 - Android: Play Console developer account "LoneCometGames" (Google account lonecometgames@gmail.com, personal account,
   identity verified, payments profile set). App "Void Blaster: Neon Survivor" was rejected on 2026-11-06 because the
   Financial features declaration wrongly said "mobile payments and digital wallets" (needs an organization account);
   fixed (no financial features, target age 13+) and resent for review on 2026-11-07 with build 156 (2.0.0, Billing
   8.0.0) on the closed track "Alpha". Play App Signing is on (upload key `android/void-blaster-upload.jks`, out of git).
-  Alpha approved; 2026-11-14: 6 of 12 testers in, the game installs and runs well for them. The 14 days start once 12
-  testers are in. Next: add at least 12 testers (14 days before production access), share the join link, create the in-app product
-  `com.konradlechowicz.voidblaster.fullgame` (USD 4.99), license testing; Play Games leaderboards later (plugin off until
+  Alpha approved; 12 testers in from 2026-11-18; the Full Game product `com.konradlechowicz.voidblaster.fullgame`
+  (USD 4.99, purchase option `buy`, backwards compatible) and license testing work. Production access granted; on
+  2026-12-08 the production release **2.0.0 (versionCode 156)**, 178 countries, full rollout, managed publishing off,
+  was sent for review (store listing en-US from `appstore/GOOGLE-PLAY-LISTING.md`, tags Action, Roguelike, Shooter,
+  Arcade); IARC ratings live 2026-12-08, Global Rating ID `419761fc-b124-8010-8950-3fd561ab8c17` (reuse it on other IARC
+  storefronts). It goes live by itself once Google approves:
+  https://play.google.com/store/apps/details?id=com.konradlechowicz.voidblaster . Play Games leaderboards later (plugin off until
   `game_services_project_id` and `PLAY_IDS` are filled). The seller "trader" status (EU) is left until Konrad's company
   (planned name Lone Comet Games) exists.
 - Konrad can let Claude in Chrome read or change Play Console from his computer; Claude writes the prompt (read-only

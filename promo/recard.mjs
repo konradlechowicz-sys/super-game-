@@ -1,18 +1,20 @@
-// Swaps the end card of the four finished social videos (appstore/2.0/video/*.mp4) for the one promo/record.mjs draws
+// Swaps the end card of the finished social videos (appstore/2.0/video/*.mp4) for the one promo/record.mjs draws
 // now, without recording the game again (the game is random, so a new recording would show other fights).
 // The end card fades in over the game in 0.4 s and the video fades to black in the last 0.8 s, so every frame of
 // the end shot is   game * (1 - a) * (1 - f) + card * a * (1 - f);   swapping the card is adding
 // a * (1 - f) * (newCard - oldCard), which leaves the game and the key art untouched. Both cards are drawn by the
 // game page with the recorder's toolkit, as in the recording. Needs npm run build:web first, Playwright and ffmpeg.
-// Run from the repo root: node promo/recard.mjs [invasion|swarm|bosses|worlds]
-// (2026-11-14: "COMING SOON · iPHONE & ANDROID" became "OUT NOW ON iPHONE · ANDROID COMING SOON".)
+// Run from the repo root: node promo/recard.mjs [video name from promo/shots.mjs, e.g. invasion]
+// (2026-11-14: "COMING SOON · iPHONE & ANDROID" became "OUT NOW ON iPHONE · ANDROID COMING SOON";
+//  2026-12-08, Android launch: it became "OUT NOW · iPHONE & ANDROID".)
 import { createRequire } from 'node:module';
 import { readFileSync, existsSync, renameSync } from 'node:fs';
 import { spawn, execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { VIDEOS, CODEX_KEYS } from './shots.mjs';
 
-const OLD = '<div class="sh"></div><div class="in"><h1>VOID BLASTER</h1><div class="two">2.0</div><div class="cs">COMING SOON</div><div class="pl">iPHONE &amp; ANDROID</div></div>';
+// the card currently in the videos (2026-11-14 to the Android launch); after a swap, set this to the card swapped in
+const OLD = '<div class="sh"></div><div class="in"><h1>VOID BLASTER</h1><div class="two">2.0</div><div class="cs">OUT NOW</div><div class="pl">ON iPHONE</div><div class="an">ANDROID · COMING SOON</div></div>';
 const W = 1080, H = 1920, FPS = 30, SIZE = W * H * 3;
 
 const { chromium } = createRequire(import.meta.url)('playwright');

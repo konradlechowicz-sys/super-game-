@@ -36,6 +36,11 @@ VOID BLASTER 2.0: A WHOLE NEW JOURNEY
 • Endless mode in every world after the journey
 Full Game owners keep everything they bought. Your progress starts over with a veteran bonus and the Veteran Striker skin.
 
+## Build 168 · 2026-12-08
+- [App Store] Premiera na Androidzie: plansza końcowa wszystkich 8 filmików promocyjnych mówi teraz „OUT NOW · iPHONE & ANDROID” (zamiast „OUT NOW ON iPHONE · ANDROID COMING SOON”). Reszta filmów bez zmian.
+- [App Store] Opisy do social mediów (`SOCIAL-CAPTIONS.md`): „out now on iPhone and Android”, link do Google Play, hashtag #androidgames.
+- [Narzędzia] CLAUDE.md: wersja produkcyjna 2.0.0 (156) wysłana do sprawdzenia w Google Play 8.12; `promo/recard.mjs` podmienia planszę z 14.11.
+
 ## Build 167 · 2026-11-14
 - [Narzędzia] Notatka o stanie wydania z buildu 165 (CLAUDE.md) scalona z buildem 166; bez zmian w grze.
 
