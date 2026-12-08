@@ -149,7 +149,8 @@ Tasks, in this order:
   (USD 4.99, purchase option `buy`, backwards compatible) and license testing work. Production access granted; on
   2026-12-08 the production release **2.0.0 (versionCode 156)**, 178 countries, full rollout, managed publishing off,
   was sent for review (store listing en-US from `appstore/GOOGLE-PLAY-LISTING.md`, tags Action, Roguelike, Shooter,
-  Arcade). It goes live by itself once Google approves:
+  Arcade); IARC ratings live 2026-12-08, Global Rating ID `419761fc-b124-8010-8950-3fd561ab8c17` (reuse it on other IARC
+  storefronts). It goes live by itself once Google approves:
   https://play.google.com/store/apps/details?id=com.konradlechowicz.voidblaster . Play Games leaderboards later (plugin off until
   `game_services_project_id` and `PLAY_IDS` are filled). The seller "trader" status (EU) is left until Konrad's company
   (planned name Lone Comet Games) exists.
