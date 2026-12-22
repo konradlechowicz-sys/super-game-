@@ -10,6 +10,8 @@ i wersja TEST (gracze tego nie widzą).
 
 ## Następne wydanie
 
+- Dobrowolne statystyki rozgrywki i postępu w wersji mobilnej.
+
 <!-- Podsumowanie zmian od v1.3.0; uzupełnia Claude przy każdym buildzie. -->
 
 **Void Blaster 2.0** (linia `v2`, buildy 68–154): cała gra od nowa w wyglądzie 2.0 (PixiJS, grafiki ChatGPT, muzyka Suno).
@@ -26,6 +28,8 @@ i wersja TEST (gracze tego nie widzą).
 
 ### What's New (App Store)
 
+Optional analytics can be turned on or off in Settings.
+
 VOID BLASTER 2.0: A WHOLE NEW JOURNEY
 • 10 new worlds, from Earth's orbit to the heart of the Void Collective, 60 sectors
 • 10 bosses with fury phases and special attacks
@@ -35,6 +39,9 @@ VOID BLASTER 2.0: A WHOLE NEW JOURNEY
 • Supply crates: spend your coins on a stronger start
 • Endless mode in every world after the journey
 Full Game owners keep everything they bought. Your progress starts over with a veteran bonus and the Veteran Striker skin.
+
+## Build 169 · 2026-12-22
+- [Nowe] Opcjonalny pomiar postępu i zakupu na iOS i Androidzie, domyślnie wyłączony. Zgoda w ustawieniach, kolejka offline, bez identyfikatora gracza.
 
 ## Build 168 · 2026-12-08
 - [App Store] Premiera na Androidzie: plansza końcowa wszystkich 8 filmików promocyjnych mówi teraz „OUT NOW · iPHONE & ANDROID” (zamiast „OUT NOW ON iPHONE · ANDROID COMING SOON”). Reszta filmów bez zmian.

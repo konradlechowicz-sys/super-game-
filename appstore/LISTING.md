@@ -93,8 +93,12 @@ Full Game owners keep everything they bought. Your progress starts over with a v
 ```
 
 ## App Privacy (questionnaire)
-Unchanged from 1.x: **"No, we do not collect data from this app"** → **Data Not Collected**. Progress stays on the device;
-no analytics, ads or third-party SDKs. The purchase is handled by Apple (StoreKit), the leaderboards by Game Center.
+Build 169 changes the data flow. Before publishing, review App Privacy and Google Play Data safety,
+publish the updated privacy page, and test the opt-in on both devices. Do not copy the old declarations.
+Optional product analytics includes feature interactions, the first two boss victories and the outcome of an
+unlock attempt, including success. The endpoint records day, platform and milestone without player identifiers.
+No receipts, order IDs, advertising attribution IDs or prices are sent by the game. Purchases remain store-managed.
+On first Play, choose No Thanks for offline play without analytics or Allow to participate. Settings allows opt-out.
 
 ## Age rating (questionnaire)
 - Cartoon or Fantasy Violence: the player shoots machines and alien creatures of the Void Collective; they burst into

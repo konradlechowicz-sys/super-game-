@@ -73,10 +73,13 @@ export function createStore(app, dev) {
     try {
       if (store.mode === 'dev') { store.grant(); return 'purchased'; }
       if (!native) return 'unavailable';
+      app.metrics?.mark('checkout');
       const { status } = await native.purchase({ id: FULL_GAME_ID });
+      app.metrics?.mark(['purchased','pending','cancelled'].includes(status) ? status : 'error');
       if (status === 'purchased') store.grant();
       return status;
     } catch {
+      app.metrics?.mark('error');
       return 'error';
     } finally {
       store.busy = false;

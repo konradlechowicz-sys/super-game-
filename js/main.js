@@ -1,3 +1,5 @@
+import { createMetrics } from './metrics.js';
+import { CHANNEL } from './version.js';
 import { Game } from './game.js';
 import { UI } from './ui.js';
 import { AudioEngine } from './audio.js';
@@ -222,6 +224,7 @@ app.startStage = (id, opts = {}) => {
   input.resetDrag();
   app.ui.showHud();
   app.game = new Game(app, stage, opts);
+  app.metrics?.mark('start');
   app.audio.setTrack(st.world.music || 'game');
 };
 
@@ -381,6 +384,7 @@ app.haptic = (kind) => {
 // The private preview build (scripts/build-web.mjs) also allows a simulated purchase; the public web version does not.
 /* global __PREVIEW__, __TEST__ */
 const PREVIEW = typeof __PREVIEW__ !== 'undefined' && __PREVIEW__;
+app.metrics = CHANNEL === 'release' && !__TEST__ && !DEV && !PREVIEW ? createMetrics(app.native?.platform) : null;
 app.store = createStore(app, DEV || PREVIEW);
 // ?dev&full: start with the full game (simulated purchase) for testing worlds 2-4.
 if (DEV && params.has('full')) app.store.grant();

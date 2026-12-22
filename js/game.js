@@ -2168,6 +2168,7 @@ export class Game {
     if (won) {
       save.cleared[st.id] = true;
       save.stars[st.id] = Math.max(prevStars, stars);
+      if (st.boss && firstClear && st.world.id <= 2) this.app.metrics?.mark('world' + st.world.id);
       if (st.boss) save.stats.bossKills += 1;
       // all 18 stars of a world: a one-time 300 coins
       const w = st.world;

@@ -204,7 +204,7 @@ export class UI {
       </div>
       <div class="foot">${this.save.settings.control === 'drag' ? 'Drag anywhere to fly' : 'Steer with the joystick at the bottom'} · Weapons fire automatically</div>
     `, {
-      play: () => this.map(),
+      play: () => this.app.metrics && !this.app.metrics.decided ? this.metricsChoice(() => this.map()) : this.map(),
       hangar: () => this.hangar(),
       shop: () => this.shop(),
       daily: () => this.daily(),
@@ -599,6 +599,21 @@ export class UI {
   }
 
   // ======================= SETTINGS =======================
+  metricsChoice(next) {
+    const choose = (allow) => {
+      if (!this.app.metrics.choose(allow)) this.toast('Analytics off · could not save preference');
+      this.closeModal();
+      next();
+    };
+    this.modal(`
+      <h2>OPTIONAL ANALYTICS</h2>
+      <p>Help us improve the free worlds? Share when you start a run, defeat the first two bosses, see the offer or try to buy the game, including the result.</p>
+      <p class="tiny muted">We count each milestone once per device save with the platform and day. No player ID or payment details. Offline events wait for a connection. Change this in Settings anytime.</p>
+      <div class="modal-actions"><button class="btn small" data-act="no">NO THANKS</button>
+      <button class="btn small" data-act="yes">ALLOW</button></div>
+    `, {no: () => choose(false), yes: () => choose(true)});
+  }
+
   settings() {
     const s = this.save.settings;
     const tog = (k, label) => `<button class="toggle ${s[k] ? 'on' : ''}" data-act="tog" data-k="${k}"><span>${label}</span><i></i></button>`;
@@ -609,6 +624,7 @@ export class UI {
       ${tog('sfx', 'Sound effects')}
       ${tog('dmgNums', 'Damage numbers')}
       ${this.app.native ? tog('haptics', 'Vibration') : ''}
+      ${this.app.metrics ? `<button class="toggle choice" data-act="metrics"><span>Optional analytics</span><b>${this.app.metrics.enabled ? 'On' : 'Off'}</b></button>` : ''}
       <button class="toggle choice" data-act="tips"><span>Tutorial</span><b>Replay</b></button>
       ${this.app.store.mode !== 'none' ? `<button class="toggle choice" data-act="restore"><span>Restore purchases</span><b>${this.app.store.isFull() ? 'Full game ✓' : 'Restore'}</b></button>` : ''}
       <div class="stats-line muted">${versionFull()}</div>
@@ -620,6 +636,10 @@ export class UI {
       ${this.app.native ? '' : '<p class="tiny muted">On iPhone: Share → Add to Home Screen to play full-screen.</p>'}
     `, {
       close: () => this.closeModal(),
+      metrics: () => {
+        if (this.app.metrics.enabled) { this.app.metrics.choose(false); this.settings(); }
+        else this.metricsChoice(() => this.settings());
+      },
       tips: () => { setTips(this.app, true); this.toast('Tutorial hints will show again'); },
       restore: async () => {
         const owned = await this.app.store.restore();
@@ -783,6 +803,7 @@ export class UI {
   paywall(after = () => this.menu(), afterBoss = false) {
     const store = this.app.store;
     if (store.isFull()) { after(); return; }
+    this.app.metrics?.mark('offer');
     const price = store.price;
     const buyLabel = store.mode === 'none' ? 'AVAILABLE IN THE iOS APP'
       : `UNLOCK${price ? ` — ${esc(price)}` : ''}${store.mode === 'dev' ? ' (TEST)' : ''}`;
